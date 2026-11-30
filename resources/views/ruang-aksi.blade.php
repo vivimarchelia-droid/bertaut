@@ -2188,13 +2188,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
+
 function buatFormChat(id) {
     const formLama = document.getElementById('chatForm');
 
-    // Ambil token CSRF dari form lama sebelum dihapus
+    // Ambil CSRF token dari meta tag Laravel
     const csrfToken =
+        document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ||
         formLama?.querySelector('input[name="_token"]')?.value ||
-        document.querySelector('meta[name="csrf-token"]')?.content ||
         '';
 
     if (formLama) {
@@ -2202,7 +2203,8 @@ function buatFormChat(id) {
     }
 
     if (!csrfToken) {
-        alert('Token keamanan tidak ditemukan. Silakan refresh halaman.');
+        console.error('CSRF Token tidak ditemukan.');
+        
         return;
     }
 
@@ -2235,6 +2237,7 @@ function buatFormChat(id) {
     chatPanel.appendChild(form);
     pasangFormChat(form);
 }
+
 
 
     async function bukaRoom(url, kartu) {
